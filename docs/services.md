@@ -55,7 +55,7 @@ no wildcard, no SSO, and a route list of its own. CrowdSec runs in front of it.
 
 | ID | Guest | Address | Runs | CPU / RAM |
 |----|-------|---------|------|-----------|
-| 270 | `factory` | `10.10.70.10` | NixOS VM: coding agents in per-task dev containers, LifeOS | 4 / 12 GB |
+| 270 | `factory` | `10.10.70.10` | NixOS VM: coding agents in per-task dev containers, Hermes (Telegram) | 4 / 12 GB |
 
 An untrusted segment: it reaches the Internet and nothing else in the lab, and
 the only way in is SSH. Nothing on it holds a lab credential.

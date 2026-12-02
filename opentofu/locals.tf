@@ -249,7 +249,7 @@ locals {
     # nothing else. Holds no lab credential and is not an operator station.
     factory = {
       vm_id        = 270
-      description  = "NixOS agent factory: per-task dev containers + LifeOS. Config: dotfiles flake #factory, not Ansible"
+      description  = "NixOS agent factory: per-task dev containers + Hermes. Config: dotfiles flake #factory, not Ansible"
       vlan_id      = 70
       ipv4_address = "10.10.70.10/24"
       ipv4_gateway = local.gateways.agents

@@ -75,7 +75,7 @@ complete replay reports zero changes today.
 
 | | Tool | Role |
 |---|------|------|
-| <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/podman.png" width="18" align="top"> | **Agent factory** | A NixOS VM on an untrusted VLAN: coding agents in per-task rootless containers, and a LifeOS assistant. Configured by a dotfiles flake, not Ansible |
+| <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/podman.png" width="18" align="top"> | **Agent factory** | A NixOS VM on an untrusted VLAN: coding agents in per-task rootless containers, started from Telegram through Hermes Agent. Configured by a dotfiles flake, not Ansible |
 
 ### Planned
 
