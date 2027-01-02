@@ -6,6 +6,6 @@ description: "Requests this instance never evaluates"
 whitelist:
   reason: "benign application traffic"
   expression:
-{% for expression in crowdsec_whitelist_expressions %}
+{% for expression in crowdsec_whitelist_expressions + crowdsec_whitelist_expressions_extra %}
     - {{ expression | to_json }}
 {% endfor %}

@@ -34,10 +34,15 @@ crowdsec_whitelist_cidrs: null
 # own 403s then fed `http-generic-403-bf` on every retry, so the app kept
 # renewing its ban for as long as it ran. The image endpoints are anonymous in
 # Jellyfin and no scanner goes looking for them, so skipping them costs nothing.
+# Moonfin does the same with the routes of its optional server plugin, which is
+# not installed here: eleven 404s in a second, same ban, on 02/01/2027.
 crowdsec_whitelist_expressions:
   - >-
     evt.Meta.traefik_router_name in ['jellyfin@file', 'jellyfin-public@file']
-    && evt.Meta.http_path matches '^/Items/[^/]+/Images/'
+    && evt.Meta.http_path matches '^/((Items|Users)/[^/]+/Images|Moonfin)/'
+
+# Same thing, for what only makes sense on one host (a client by its address).
+crowdsec_whitelist_expressions_extra: []
 
 # The repository signing key, pinned by digest like every other apt key in these
 # roles: a key that changes upstream fails the play instead of being trusted.

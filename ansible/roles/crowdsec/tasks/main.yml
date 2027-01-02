@@ -95,14 +95,14 @@
     owner: root
     group: root
     mode: "0644"
-  when: crowdsec_whitelist_expressions | length > 0
+  when: (crowdsec_whitelist_expressions + crowdsec_whitelist_expressions_extra) | length > 0
   notify: Restart crowdsec
 
 - name: Remove the application traffic whitelist when none is wanted
   ansible.builtin.file:
     path: /etc/crowdsec/parsers/s02-enrich/homelab-app-whitelists.yaml
     state: absent
-  when: crowdsec_whitelist_expressions | length == 0
+  when: (crowdsec_whitelist_expressions + crowdsec_whitelist_expressions_extra) | length == 0
   notify: Restart crowdsec
 
 - name: Ensure CrowdSec is enabled and running

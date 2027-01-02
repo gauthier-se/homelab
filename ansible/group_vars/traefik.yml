@@ -25,3 +25,14 @@ crowdsec_whitelist_cidrs:
   # already treated as trusted by the firewall; this keeps the two consistent.
   - 10.10.20.1/32
   - 100.64.0.0/10
+
+# The Apple TV (Kea reservation) on Jellyfin: its "not found" and "refused"
+# answers are never evaluated. Listing paths covers the clients seen so far, and
+# a new one probing other routes got it banned twice. This also stops the
+# bouncer's own 403s from renewing a ban. Failed logins (401) still count, and
+# so does everything it does on any other vhost.
+crowdsec_whitelist_expressions_extra:
+  - >-
+    evt.Meta.source_ip == '10.10.40.10'
+    && evt.Meta.traefik_router_name == 'jellyfin@file'
+    && evt.Meta.http_status in ['400', '403', '404']
